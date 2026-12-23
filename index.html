@@ -248,10 +248,7 @@ async function runStatus() {
 
     busy = true;
 
-
     statusCommand.style.display = "none";
-
-
     output.innerHTML = "";
 
     await type("Connecting to server...", "gray", 25);
@@ -338,17 +335,21 @@ async function runStatus() {
 
 function finish() {
     busy = false;
-
-
     statusCommand.style.display = "inline";
-
     terminal.scrollTop = terminal.scrollHeight;
 }
 
+// Press ENTER anywhere on the page to refresh
+document.addEventListener("keydown", function(event) {
+    if (event.key === "Enter") {
+        event.preventDefault();
+        runStatus();
+    }
+});
 
+    
 runStatus();
 </script>
 
 </body>
 </html>
-
