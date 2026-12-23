@@ -1,11 +1,317 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hello World</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101010">
+  <title>Minecraft Server</title>
+  <meta name="description" content="Join our Minecraft server!">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #101010;
+      color: #fff;
+      line-height: 1.6;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 22px 8%;
+      background: #151515;
+      border-bottom: 1px solid #292929;
+    }
+
+    nav .logo {
+      font-size: 21px;
+      font-weight: 900;
+      color: #ff9d35;
+    }
+
+    nav a {
+      color: #bbb;
+      text-decoration: none;
+      margin-left: 22px;
+      font-size: 14px;
+    }
+
+    nav a:hover {
+      color: #ff9d35;
+    }
+
+    .hero {
+      min-height: 570px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 50px 20px;
+      background:
+        linear-gradient(rgba(0,0,0,.65), rgba(0,0,0,.85)),
+        url("https://images.unsplash.com/photo-1607513746994-51f730a44832?w=1800")
+        center/cover;
+    }
+
+    .hero .tag {
+      color: #ff9d35;
+      letter-spacing: 4px;
+      font-size: 12px;
+      font-weight: bold;
+      margin-bottom: 15px;
+    }
+
+    .hero h1 {
+      font-size: clamp(42px, 8vw, 85px);
+      font-weight: 900;
+      line-height: 1.1;
+      margin-bottom: 20px;
+    }
+
+    .hero p {
+      color: #ccc;
+      font-size: 17px;
+      max-width: 550px;
+      margin-bottom: 30px;
+    }
+
+    .button {
+      display: inline-block;
+      background: #ff9d35;
+      color: #111;
+      padding: 15px 28px;
+      border-radius: 7px;
+      text-decoration: none;
+      font-weight: bold;
+      border: none;
+      cursor: pointer;
+      transition: .2s;
+    }
+
+    .button:hover {
+      background: #ffb765;
+      transform: translateY(-2px);
+    }
+
+    section {
+      padding: 85px 8%;
+      text-align: center;
+    }
+
+    .section-title {
+      font-size: 34px;
+      margin-bottom: 12px;
+    }
+
+    .section-subtitle {
+      color: #999;
+      margin-bottom: 35px;
+    }
+
+    .ip-box {
+      max-width: 550px;
+      margin: auto;
+      padding: 25px;
+      background: #1b1b1b;
+      border: 1px solid #333;
+      border-radius: 12px;
+    }
+
+    .ip {
+      font-size: 23px;
+      font-weight: bold;
+      color: #ff9d35;
+      margin: 12px 0 20px;
+      overflow-wrap: anywhere;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      max-width: 1000px;
+      margin: 35px auto 0;
+    }
+
+    .card {
+      background: #1b1b1b;
+      border: 1px solid #303030;
+      border-radius: 12px;
+      padding: 30px 22px;
+      text-align: left;
+    }
+
+    .card h3 {
+      color: #ff9d35;
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      color: #aaa;
+      font-size: 14px;
+    }
+
+    .rules {
+      max-width: 650px;
+      margin: auto;
+      text-align: left;
+    }
+
+    .rules li {
+      margin: 15px 0;
+      color: #ccc;
+    }
+
+    .discord {
+      background: #191919;
+    }
+
+    footer {
+      padding: 30px;
+      text-align: center;
+      color: #777;
+      border-top: 1px solid #292929;
+      font-size: 13px;
+    }
+
+    @media(max-width: 600px) {
+      nav {
+        padding: 18px 5%;
+      }
+
+      nav a {
+        margin-left: 10px;
+        font-size: 12px;
+      }
+
+      section {
+        padding: 65px 6%;
+      }
+    }
+  </style>
 </head>
+
 <body>
-    <h1>Hello, World!</h1>
+
+  <nav>
+    <div class="logo">MINECRAFT SERVER</div>
+    <div>
+      <a href="#about">About</a>
+      <a href="#rules">Rules</a>
+      <a href="#join">Join</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="tag">MINECRAFT MULTIPLAYER</div>
+    <h1>YOUR NEXT<br>ADVENTURE.</h1>
+    <p>
+      Welcome to our Minecraft server.
+      Build, explore, survive, and make your own adventure.
+    </p>
+    <a href="#join" class="button">JOIN THE SERVER</a>
+  </header>
+
+  <section id="about">
+    <h2 class="section-title">About the Server</h2>
+    <p class="section-subtitle">
+      Everything you need to know about our Minecraft community.
+    </p>
+
+    <div class="cards">
+      <div class="card">
+        <h3>🌎 Explore</h3>
+        <p>Discover the world and create your own adventures.</p>
+      </div>
+
+      <div class="card">
+        <h3>🏗️ Build</h3>
+        <p>Build incredible creations and leave your mark.</p>
+      </div>
+
+      <div class="card">
+        <h3>👥 Community</h3>
+        <p>Play alongside other members of the community.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="join">
+    <h2 class="section-title">Ready to Play?</h2>
+    <p class="section-subtitle">
+      Join the server using the IP address below.
+    </p>
+
+    <div class="ip-box">
+      <p>SERVER ADDRESS</p>
+      <div class="ip" id="server-ip">tangerine.opik.net</div>
+      <button class="button" onclick="copyIP()" id="copy-button">
+        COPY SERVER IP
+      </button>
+      <p style="color:#777;font-size:12px;margin-top:15px">
+        Minecraft Java Edition
+      </p>
+    </div>
+  </section>
+
+  <section id="rules">
+    <h2 class="section-title">Server Rules</h2>
+    <p class="section-subtitle">
+      Please respect the community.
+    </p>
+
+    <ol class="rules">
+      <li>Be respectful to other players.</li>
+      <li>No cheating or unfair advantages.</li>
+      <li>No harassment or hate speech.</li>
+      <li>Don't intentionally disrupt other players.</li>
+      <li>Listen to server staff.</li>
+    </ol>
+  </section>
+
+  <section class="discord">
+    <h2 class="section-title">Join Our Community</h2>
+    <p class="section-subtitle">
+      Stay connected with other players.
+    </p>
+
+    <!-- Replace this link with your Discord invite -->
+    <a href="#" class="button">JOIN DISCORD</a>
+  </section>
+
+  <footer>
+    <p style="margin-top:8px">
+      Not affiliated with Mojang or Microsoft.
+    </p>
+  </footer>
+
+  <script>
+    function copyIP() {
+      const ip = document.getElementById("server-ip").textContent;
+      const button = document.getElementById("copy-button");
+
+      navigator.clipboard.writeText(ip).then(() => {
+        button.textContent = "COPIED!";
+        setTimeout(() => {
+          button.textContent = "COPY SERVER IP";
+        }, 2000);
+      }).catch(() => {
+        button.textContent = "COPY FAILED";
+      });
+    }
+  </script>
+
 </body>
 </html>
