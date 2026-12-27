@@ -14,248 +14,66 @@
 body {
     margin: 0;
     min-height: 100vh;
-    background: #008080;
+    background: #111;
+    color: white;
     font-family: Arial, sans-serif;
     display: flex;
     justify-content: center;
     align-items: center;
-    padding: 20px;
-}
-
-.window {
-    width: 650px;
-    max-width: 100%;
-    background: #c0c0c0;
-    border: 2px solid;
-    border-color: #ffffff #404040 #404040 #ffffff;
-    padding: 3px;
-    box-shadow: 2px 2px 0 #000;
-}
-
-.titlebar {
-    height: 25px;
-    background: #000080;
-    color: white;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 2px 4px;
-    font-size: 13px;
-    font-weight: bold;
-    user-select: none;
-}
-
-.title {
-    display: flex;
-    align-items: center;
-    gap: 5px;
-}
-
-.title-icon {
-    width: 16px;
-    height: 16px;
-    background: #c0c0c0;
-    border: 1px solid white;
-    color: #000;
-    font-family: monospace;
-    font-size: 11px;
-    text-align: center;
-    line-height: 14px;
-}
-
-.window-controls {
-    display: flex;
-    gap: 3px;
-}
-
-.window-controls span {
-    width: 18px;
-    height: 18px;
-    background: #c0c0c0;
-    color: black;
-    border: 2px solid;
-    border-color: white #404040 #404040 white;
-    font-size: 12px;
-    line-height: 14px;
     text-align: center;
 }
 
-.window-body {
-    padding: 3px;
+.container {
+    padding: 30px;
 }
 
-.terminal {
-    background: #000;
-    color: #fff;
-    font-family: "Courier New", monospace;
-    font-size: 14px;
-    line-height: 1.5;
-    height: 420px;
-    overflow-y: auto;
-    padding: 10px;
-    cursor: text;
-    overflow-wrap: anywhere;
+#status {
+    font-size: clamp(70px, 15vw, 150px);
+    font-weight: 900;
+    margin-bottom: 20px;
+    line-height: 1;
 }
 
-.terminal-line {
-    min-height: 21px;
-    white-space: pre-wrap;
+.online {
+    color: #00e676;
 }
 
-.green {
-    color: #55ff55;
+.offline {
+    color: #ff3333;
 }
 
-.gray {
-    color: #aaaaaa;
+.info {
+    font-size: 20px;
+    color: #ccc;
+    line-height: 1.8;
 }
 
-.red {
-    color: #ff5555;
-}
-
-.prompt {
-    display: flex;
-    align-items: center;
-    min-height: 22px;
-}
-
-.prompt-label {
-    white-space: pre;
-    color: #fff;
-}
-
-.status-command {
-    color: #55ff55;
-    cursor: pointer;
-    user-select: none;
-}
-
-.status-command:hover {
-    color: #fff;
-    text-decoration: underline;
-}
-
-.cursor {
-    animation: blink 1s steps(2, start) infinite;
-}
-
-@keyframes blink {
-    to {
-        visibility: hidden;
-    }
-}
-
-.statusbar {
-    height: 20px;
-    margin-top: 3px;
-    border: 1px solid;
-    border-color: #808080 white white #808080;
-    padding: 1px 5px;
-    font-size: 11px;
-    color: #333;
-}
-
-@media (max-width: 500px) {
-    body {
-        padding: 8px;
-        align-items: flex-start;
-        padding-top: 30px;
-    }
-
-    .terminal {
-        height: 400px;
-        font-size: 12px;
-    }
+#status.loading {
+    color: #888;
+    font-size: clamp(45px, 10vw, 90px);
 }
 </style>
 </head>
 
 <body>
 
-<div class="window">
+<div class="container">
+    <div id="status" class="loading">LOADING</div>
 
-    <div class="titlebar">
-        <div class="title">
-            <span class="title-icon">_</span>
-            <span>RigBetards Minecraft Server</span>
-        </div>
-
-        <div class="window-controls">
-            <span>_</span>
-            <span>□</span>
-            <span>×</span>
-        </div>
+    <div class="info">
+        <div>IP: tangerine.opik.net</div>
+        <div id="players">Players: --</div>
     </div>
-
-    <div class="window-body">
-
-        <div class="terminal" id="terminal">
-
-            <div id="output"></div>
-
-            <div class="prompt">
-                <span class="prompt-label">C:\&gt;&nbsp;</span>
-                <span id="statusCommand" class="status-command" onclick="runStatus()">STATUS</span><span class="cursor">█</span>
-            </div>
-
-        </div>
-
-        <div class="statusbar">
-            Ready
-        </div>
-
-    </div>
-
 </div>
 
 <script>
 const SERVER = "tangerine.opik.net";
 const API = "https://api.mcsrvstat.us/3/" + SERVER;
 
-const output = document.getElementById("output");
-const terminal = document.getElementById("terminal");
-const statusCommand = document.getElementById("statusCommand");
+const statusElement = document.getElementById("status");
+const playersElement = document.getElementById("players");
 
-let busy = false;
-
-function sleep(ms) {
-    return new Promise(resolve => setTimeout(resolve, ms));
-}
-
-function print(text = "", color = "") {
-    const line = document.createElement("div");
-    line.className = "terminal-line " + color;
-    line.textContent = text;
-    output.appendChild(line);
-    terminal.scrollTop = terminal.scrollHeight;
-}
-
-async function type(text, color = "", delay = 20) {
-    const line = document.createElement("div");
-    line.className = "terminal-line " + color;
-    output.appendChild(line);
-
-    for (const char of text) {
-        line.textContent += char;
-        terminal.scrollTop = terminal.scrollHeight;
-        await sleep(delay);
-    }
-}
-
-async function runStatus() {
-    if (busy) return;
-
-    busy = true;
-
-    statusCommand.style.display = "none";
-    output.innerHTML = "";
-
-    await type("Connecting to server...", "gray", 25);
-    await sleep(400);
-
-    let data;
-
+async function updateStatus() {
     try {
         const response = await fetch(API, {
             cache: "no-store"
@@ -265,90 +83,37 @@ async function runStatus() {
             throw new Error("API unavailable");
         }
 
-        data = await response.json();
+        const data = await response.json();
+
+        if (data.online) {
+            statusElement.textContent = "ONLINE";
+            statusElement.className = "online";
+
+            playersElement.textContent =
+                "Players: " +
+                (data.players?.online ?? 0) +
+                " / " +
+                (data.players?.max ?? "?");
+
+        } else {
+            statusElement.textContent = "OFFLINE";
+            statusElement.className = "offline";
+
+            playersElement.textContent = "Players: 0";
+        }
 
     } catch (error) {
-        print("");
-        print("ERROR: Could not contact status server.", "red");
-        print("Check your internet connection or try again.", "gray");
-
-        finish();
-        return;
+        statusElement.textContent = "OFFLINE";
+        statusElement.className = "offline";
+        playersElement.textContent = "Players: --";
     }
-
-    await sleep(300);
-
-    print("");
-    await type("SERVER INFORMATION", "green", 25);
-    print("----------------------------------------", "gray");
-
-    await type("Address:  " + SERVER, "", 15);
-
-    if (data.online) {
-        await sleep(200);
-        await type("Status:   ONLINE", "green", 25);
-
-        await sleep(200);
-        await type(
-            "Players:  " +
-            (data.players?.online ?? 0) +
-            " / " +
-            (data.players?.max ?? "?"),
-            "",
-            20
-        );
-
-        await sleep(200);
-        await type(
-            "Version:  " + (data.version || "Unknown"),
-            "",
-            20
-        );
-
-        await sleep(200);
-        await type(
-            "MOTD:     " + (data.motd?.clean?.join(" ") || "Unavailable"),
-            "",
-            15
-        );
-
-    } else {
-        await sleep(200);
-        await type("Status:   OFFLINE", "red", 25);
-        await type("Players:  0", "", 20);
-        await type("Version:  --", "", 20);
-        await type("MOTD:     --", "", 20);
-    }
-
-    await sleep(200);
-
-    print("----------------------------------------", "gray");
-
-    await type(
-        "Last checked: " + new Date().toLocaleTimeString(),
-        "gray",
-        15
-    );
-
-    finish();
 }
 
-function finish() {
-    busy = false;
-    statusCommand.style.display = "inline";
-    terminal.scrollTop = terminal.scrollHeight;
-}
+// Initial check
+updateStatus();
 
-// Press ENTER anywhere on the page to refresh
-document.addEventListener("keydown", function(event) {
-    if (event.key === "Enter") {
-        event.preventDefault();
-        runStatus();
-    }
-});
-
-    
-runStatus();
+// Refresh every 30 seconds
+setInterval(updateStatus, 30000);
 </script>
 
 </body>
